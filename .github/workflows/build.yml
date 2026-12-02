@@ -9,13 +9,13 @@ jobs:
       ANDROID_SDK_ROOT: /home/runner/android-sdk
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: 226f029a
 
-      - name: Apply overlay from main
+      - name: Pin to 1.104.7
         run: |
-          git fetch --depth=1 origin main
-          git show FETCH_HEAD:tailscale-zh-overlay.zip > /tmp/overlay.zip
+          git fetch --depth=1 origin 226f029a
+          git checkout --detach FETCH_HEAD
+          git log --oneline -1
+          git show origin/main:tailscale-zh-overlay.zip > /tmp/overlay.zip
           unzip -o /tmp/overlay.zip -d .
           ls android/src/main/res/values-zh-rCN/
 
