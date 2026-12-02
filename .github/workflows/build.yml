@@ -10,14 +10,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pin to 1.104.7
+      - name: Use 1.104.7 sources
         run: |
-          git fetch --depth=1 origin 226f029a
-          git checkout --detach FETCH_HEAD
-          git log --oneline -1
-          git show origin/main:tailscale-zh-overlay.zip > /tmp/overlay.zip
-          unzip -o /tmp/overlay.zip -d .
+          cp tailscale-1.104.7-full.zip /tmp/full.zip
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          unzip -o /tmp/full.zip -d .
+          head -3 Makefile
           ls android/src/main/res/values-zh-rCN/
+          ls android/src/main/java/com/tailscale/ipn/ui/theme/
 
       - uses: actions/setup-java@v4
         with:
