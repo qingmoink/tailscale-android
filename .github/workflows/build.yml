@@ -9,19 +9,20 @@ jobs:
       ANDROID_SDK_ROOT: /home/runner/android-sdk
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 226f029a
 
-      - name: Apply overlay
+      - name: Apply overlay from main
         run: |
-          ls -la
-          unzip -o tailscale-zh-overlay.zip -d .
+          git fetch --depth=1 origin main
+          git show FETCH_HEAD:tailscale-zh-overlay.zip > /tmp/overlay.zip
+          unzip -o /tmp/overlay.zip -d .
+          ls android/src/main/res/values-zh-rCN/
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Check Java
-        run: java -version
 
       - name: Install Android SDK
         run: |
