@@ -3,24 +3,30 @@ on: workflow_dispatch
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
+    env:
+      ANDROID_HOME: /home/runner/android-sdk
+      ANDROID_SDK_ROOT: /home/runner/android-sdk
     steps:
       - uses: actions/checkout@v4
 
       - name: Apply overlay
-        run: unzip -o tailscale-zh-overlay.zip -d .
+        run: |
+          ls -la
+          unzip -o tailscale-zh-overlay.zip -d .
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
+      - name: Check Java
+        run: java -version
 
-      - name: SDK packages
+      - name: Install Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;23.1.7779620" "platform-tools" "extras;android;m2repository"
+          mkdir -p "$ANDROID_HOME/tmp"
+          make androidsdk
 
       - name: Build
         run: make apk
